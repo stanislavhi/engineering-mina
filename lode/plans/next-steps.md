@@ -1,9 +1,17 @@
 # Next Steps
 
 ## Immediate
-- [ ] Push to GitHub — makes the repo machine-portable and shareable
+- [ ] Push to GitHub — makes the repo machine-portable and shareable; also unblocks the `curl` install path in `bootstrap.md`
+
+## Fixed this session
+- [x] Generic `/closeout` and `/reanchor` commands in `commands/` — `new-project.sh` now copies them to `.claude/commands/` automatically
+- [x] Broken path in `bootstrap.md` fixed (`~/IdeaProjects/lode/` → `~/IdeaProjects/engineering-lode/`)
+- [x] First-session prompt in `new-project.sh` made concrete (summary.md first, lode-map.md, then one file per domain)
+- [x] `session-lode.md` added — concept, lifecycle, graduation criteria, examples
+- [x] Graduation criteria added to `commands/closeout.md` (validated/stable/reusable test + destination table)
 
 ## Shareable / team evangelism
+- [ ] Push to GitHub — unblocks `curl` install path
 - [ ] Add "why this works" paragraph to README — 5 lines max, skeptic-friendly, no philosophy
 - [ ] Add `getting-started-quick.md` — 5-minute path: clone, run script, first session, see results; no assumed Lode Coding knowledge
 - [ ] Add sanitized real-world example lode — a Java/Kafka service domain lode that shows what good looks like in practice

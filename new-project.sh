@@ -56,6 +56,14 @@ else
     echo "  warning: prompts/system-prompt.txt not found — CLAUDE.md not updated"
 fi
 
+# Install Claude Code slash commands
+if [ -d "$SCRIPT_DIR/commands" ]; then
+    mkdir -p .claude/commands
+    cp "$SCRIPT_DIR/commands/closeout.md" .claude/commands/closeout.md
+    cp "$SCRIPT_DIR/commands/reanchor.md" .claude/commands/reanchor.md
+    echo "  installed /closeout and /reanchor to .claude/commands/"
+fi
+
 # Copy Copilot agent if ~/.copilot/agents/ exists
 COPILOT_AGENTS="$HOME/.copilot/agents"
 if [ -d "$COPILOT_AGENTS" ]; then
@@ -65,7 +73,10 @@ fi
 
 echo ""
 echo "Done. Next steps:"
-echo "  1. Start a session in your AI tool"
-echo "  2. Tell the AI: 'Examine the codebase and populate lode/ starting with summary.md and lode-map.md'"
-echo "  3. Seed with meta-lode at session start:"
-echo "     'Read $SCRIPT_DIR/lode-map.md for my engineering standards, then read lode/lode-map.md for this project'"
+echo "  1. Start a Claude Code session in this directory"
+echo "  2. Tell the AI:"
+echo "     'This is a new project. Read lode/lode-map.md."
+echo "      Examine the codebase and populate lode/ — start with summary.md (one paragraph),"
+echo "      then lode-map.md (index every module), then one file per major domain.'"
+echo "  3. Seed with your meta-lode at every session start:"
+echo "     'Read $SCRIPT_DIR/lode-map.md for my engineering standards, then lode/lode-map.md for this project.'"

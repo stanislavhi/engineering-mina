@@ -35,7 +35,7 @@ lode/
 2. Add `lode/tmp/` to `.gitignore`
 
 3. Inject the Lode Coding system prompt into your tool's config:
-   - **Claude Code**: append `~/IdeaProjects/lode/prompts/SystemPrompt.txt` to `CLAUDE.md`
+   - **Claude Code**: append `~/IdeaProjects/engineering-lode/prompts/system-prompt.txt` to `CLAUDE.md`
    - **Copilot**: copy `engineering-lode/copilot-agent.md` to `~/.copilot/agents/lode.agent.md`
    - **Cursor / other**: paste `SystemPrompt.txt` contents into the tool's system prompt field
 
