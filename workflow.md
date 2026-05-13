@@ -40,5 +40,7 @@ lode/
     tmp/            ← handovers (git-ignored); deleted at next closeout
 ```
 
+See [`session-lode.md`](../session-lode.md) for the full explanation — when to create one, what goes in it, and how it differs from a handover.
+
 ## Tool agnosticism
 The lode is plain markdown. Every command in `commands.md` is a markdown file with instructions. Both work with any AI tool that can read files — Claude Code, Copilot, Cursor, Junie, or anything else.

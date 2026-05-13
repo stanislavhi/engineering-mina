@@ -11,7 +11,8 @@ Personal engineering meta-lode. Tool-agnostic. Reference at the start of any ses
 - [`standards.md`](standards.md) — the quality bar; what "done" means
 - [`workflow.md`](workflow.md) — Lode Coding method and session workflow
 - [`commands.md`](commands.md) — reusable session commands (/closeout, /reanchor)
-- [`session-lode-template.md`](session-lode-template.md) — format for session lode entries; lifecycle from staging to graduation
+- [`session-lode.md`](session-lode.md) — what session lodes are, why they exist, full lifecycle with examples
+- [`session-lode-template.md`](session-lode-template.md) — blank template for creating a session lode
 - [`bootstrap.md`](bootstrap.md) — how to onboard any new project with this meta-lode
 - [`new-project.sh`](new-project.sh) — scaffold script: creates lode/ structure, injects system prompt, installs Copilot agent
 - [`copilot-agent.md`](copilot-agent.md) — Copilot custom agent with engineer profile baked in
