@@ -17,3 +17,4 @@ Personal engineering meta-lode. Tool-agnostic. Reference at the start of any ses
 - [`copilot-agent.md`](copilot-agent.md) — Copilot custom agent with engineer profile baked in
 - [`prompts/system-prompt.txt`](prompts/system-prompt.txt) — bundled Lode Coding system prompt (no external dependency)
 - [`README.md`](README.md) — entry point: what this is, setup, usage
+- [`lode/plans/next-steps.md`](lode/plans/next-steps.md) — open items: GitHub push, team evangelism, workflow extensions
