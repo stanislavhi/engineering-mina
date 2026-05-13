@@ -12,8 +12,9 @@ Performs a complete session closeout:
 4. Update `lode/plans/` — mark completed items, add new open items
 5. Audit for stale lode claims in changed modules
 6. Paper sync check — verify paper sections match changed code (research projects)
-7. Write session lode to `lode/sessions/YYYY-MM-DD-topic.md`
-8. Write handover to `lode/tmp/handover-YYYY-MM-DD.md` if session should be resumable
+7. Write session lode to `lode/sessions/YYYY-MM-DD-topic.md` — include rejected approaches with specific failure modes, open questions, and graduation candidates. See `session-lode.md` for format.
+8. **Graduate from prior session lodes**: for each file in `lode/sessions/`, check graduation candidates against the three criteria (validated, stable, reusable). Promote those that pass to their permanent destination (see graduation table in `session-lode.md`). Write as current-state statements — no history. Remove graduated entries from the session lode; delete the file if empty.
+9. Write handover to `lode/tmp/handover-YYYY-MM-DD.md` if session should be resumable
 9. Clean stale entries from `lode/tmp/`
 10. Update `CLAUDE.md` if new conventions were established
 11. Update `CHECKPOINT.md`
