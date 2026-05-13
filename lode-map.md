@@ -11,8 +11,12 @@ Personal engineering meta-lode. Tool-agnostic. Reference at the start of any ses
 - [`standards.md`](standards.md) — the quality bar; what "done" means
 - [`workflow.md`](workflow.md) — Lode Coding method and session workflow
 - [`commands.md`](commands.md) — overview of /closeout and /reanchor
-- [`commands/closeout.md`](commands/closeout.md) — generic /closeout command (copy to `.claude/commands/` in any project)
-- [`commands/reanchor.md`](commands/reanchor.md) — generic /reanchor command (copy to `.claude/commands/` in any project)
+- [`commands/closeout.md`](commands/closeout.md) — generic /closeout command (copied to tool config by `new-project.sh`)
+- [`commands/reanchor.md`](commands/reanchor.md) — generic /reanchor command (copied to tool config by `new-project.sh`)
+- [`templates/lode-summary.md`](templates/lode-summary.md) — starter template for `lode/summary.md`
+- [`templates/lode-terminology.md`](templates/lode-terminology.md) — starter template for `lode/terminology.md`
+- [`templates/lode-practices.md`](templates/lode-practices.md) — starter template for `lode/practices.md`
+- [`templates/lode-map.md`](templates/lode-map.md) — starter template for `lode/lode-map.md`
 - [`session-lode.md`](session-lode.md) — what session lodes are, why they exist, full lifecycle with examples
 - [`session-lode-template.md`](session-lode-template.md) — blank template for creating a session lode
 - [`bootstrap.md`](bootstrap.md) — how to onboard any new project with this meta-lode

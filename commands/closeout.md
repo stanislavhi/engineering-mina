@@ -54,8 +54,12 @@ If this session should be resumable in a fresh context, create `lode/tmp/handove
 ## Step 9 — Clean lode/tmp/
 Delete handover files from previous sessions that are no longer relevant.
 
-## Step 10 — Update CLAUDE.md
-If any new conventions, invariants, or API contracts were established this session that future sessions must know, add them to `CLAUDE.md`.
+## Step 10 — Update tool config
+If any new conventions, invariants, or API contracts were established this session that future sessions must know, add them to your tool's persistent config:
+- **Claude Code**: `CLAUDE.md` in the project root
+- **Cursor**: `.cursor/rules/project.mdc`
+- **Copilot**: the agent file at `~/.copilot/agents/lode.agent.md`
+- **JetBrains**: Prompt Library (Settings → Tools → AI Assistant)
 
 ## Step 11 — Commit
 Stage all changed files (code + lode together). Write a commit message that describes what changed and why — not a list of files.

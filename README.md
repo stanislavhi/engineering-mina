@@ -1,12 +1,14 @@
 # Engineering Lode
 
-Personal engineering meta-lode. Tool-agnostic. Carries engineering principles, patterns, standards, and workflow across all projects and AI tools.
+Every AI session starts cold. It doesn't know your standards, your patterns, or what you've already ruled out. You re-explain the same things. It makes the same mistakes. This repo fixes that.
+
+It's a structured set of markdown files — your engineering principles, recurring patterns, hard-won antipatterns, and a session workflow — that you seed into any AI tool at the start of any session on any project. One read, and the AI is calibrated. Two commands (`/closeout`, `/reanchor`) keep project knowledge current across sessions automatically.
 
 Based on the [Lode Coding](https://fjzeit.github.io/lode) methodology by @fjzeit.
 
 ## What this is
 
-A structured set of markdown files that describe how I engineer software — not project-specific knowledge, but the principles and practices that apply everywhere. Seed any AI session with these files to get consistent, calibrated behaviour without re-explaining your standards every time.
+A **meta-lode**: personal engineering knowledge that applies to all projects, not any specific codebase. It lives outside your project repos and gets referenced at session start. Each project gets its own `lode/` directory (created by `new-project.sh`) for domain-specific knowledge.
 
 ## Structure
 

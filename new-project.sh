@@ -7,6 +7,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SYSTEM_PROMPT="$SCRIPT_DIR/prompts/system-prompt.txt"
+TEMPLATES="$SCRIPT_DIR/templates"
 
 echo "Bootstrapping Lode Coding structure in: $(pwd)"
 echo ""
@@ -17,13 +18,25 @@ mkdir -p lode/plans lode/sessions lode/tmp
 # .gitkeep for sessions/ so the dir is tracked
 touch lode/sessions/.gitkeep
 
-# Create stub files if they don't exist
-for f in lode/summary.md lode/terminology.md lode/practices.md lode/lode-map.md; do
-    if [ ! -f "$f" ]; then
-        touch "$f"
-        echo "  created $f"
+# Create lode files from templates (skip if already exist)
+declare -A TEMPLATE_MAP=(
+    ["lode/summary.md"]="$TEMPLATES/lode-summary.md"
+    ["lode/terminology.md"]="$TEMPLATES/lode-terminology.md"
+    ["lode/practices.md"]="$TEMPLATES/lode-practices.md"
+    ["lode/lode-map.md"]="$TEMPLATES/lode-map.md"
+)
+for dest in "${!TEMPLATE_MAP[@]}"; do
+    src="${TEMPLATE_MAP[$dest]}"
+    if [ ! -f "$dest" ]; then
+        if [ -f "$src" ]; then
+            cp "$src" "$dest"
+            echo "  created $dest (from template)"
+        else
+            touch "$dest"
+            echo "  created $dest (empty — template not found)"
+        fi
     else
-        echo "  skipped $f (exists)"
+        echo "  skipped $dest (exists)"
     fi
 done
 
@@ -62,6 +75,14 @@ if [ -d "$SCRIPT_DIR/commands" ]; then
     cp "$SCRIPT_DIR/commands/closeout.md" .claude/commands/closeout.md
     cp "$SCRIPT_DIR/commands/reanchor.md" .claude/commands/reanchor.md
     echo "  installed /closeout and /reanchor to .claude/commands/"
+fi
+
+# Install Cursor rules
+if [ -d ".cursor" ] || command -v cursor &>/dev/null; then
+    mkdir -p .cursor/rules
+    cp "$SCRIPT_DIR/commands/closeout.md" .cursor/rules/closeout.mdc
+    cp "$SCRIPT_DIR/commands/reanchor.md" .cursor/rules/reanchor.mdc
+    echo "  installed closeout and reanchor rules to .cursor/rules/"
 fi
 
 # Copy Copilot agent if ~/.copilot/agents/ exists
