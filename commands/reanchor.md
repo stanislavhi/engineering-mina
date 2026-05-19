@@ -5,8 +5,12 @@ Use this when the session has drifted — when responses feel misaligned with th
 ## Step 1 — State the current task
 In one sentence, state what you are currently trying to accomplish.
 
-## Step 2 — Re-read the index
+## Step 2 — Re-read the index and planning lode
 Read `lode/lode-map.md` unconditionally. That is the only mandatory read.
+
+If this is an implementation session, check for an active planning lode:
+- Look for `lode/tmp/plan-*.md` matching today's date or current topic
+- If found, re-read it — it is the concentrated context this session was seeded from; drift is often caused by losing it
 
 Then pull the following only if relevant to the current task:
 - `lode/summary.md` — pull if the task touches project-wide state or you've lost the big picture

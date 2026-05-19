@@ -103,7 +103,7 @@ When the user says "closeout" or "run closeout", work through these steps in ord
 Reanchor procedure
 When the user says "reanchor" or "run reanchor":
 1. State the current task in one sentence.
-2. Re-read: lode/lode-map.md, lode/summary.md, lode/practices.md, lode/terminology.md.
+2. Re-read lode/lode-map.md (mandatory). If this is an implementation session, check for lode/tmp/plan-*.md matching the current topic — re-read it if found, it is the concentrated context this session was seeded from. Pull summary.md, practices.md, terminology.md only if relevant to the current task.
 3. Re-read task-relevant domain lode files.
 4. Check drift on those files via lode-anchor.
 5. Read any matching lode/sessions/ file for today's topic.
