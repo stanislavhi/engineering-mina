@@ -13,7 +13,7 @@ curl -s https://raw.githubusercontent.com/<your-gh>/engineering-lode/main/new-pr
 Or if cloned locally:
 
 ```bash
-~/IdeaProjects/engineering-lode/new-project.sh
+~/engineering-lode/new-project.sh
 ```
 
 This creates the `lode/` scaffold and injects the system prompt into `CLAUDE.md`.
@@ -35,13 +35,15 @@ lode/
 2. Add `lode/tmp/` to `.gitignore`
 
 3. Inject the Lode Coding system prompt into your tool's config:
-   - **Claude Code**: append `~/IdeaProjects/engineering-lode/prompts/system-prompt.txt` to `CLAUDE.md`
+   - **Claude Code**: append `~/engineering-lode/prompts/system-prompt.txt` to `CLAUDE.md`
    - **Copilot**: copy `engineering-lode/copilot-agent.md` to `~/.copilot/agents/lode.agent.md`
    - **Cursor / other**: paste `SystemPrompt.txt` contents into the tool's system prompt field
 
-4. Reference the meta-lode at session start:
+4. Reference the meta-lode at session start (lazy — index only):
 ```
-Seed from ~/IdeaProjects/engineering-lode/ — principles.md, patterns.md, standards.md
+Read ~/engineering-lode/lode-map.md for my engineering standards.
+Then read lode/lode-map.md for this project.
+Current task: <one sentence>.
 ```
 
 ## First session
@@ -56,7 +58,7 @@ The AI will examine the code and build the initial lode from what it finds. For 
 
 | Layer | Location | Contains |
 |---|---|---|
-| Meta-lode | `~/IdeaProjects/engineering-lode/` | Personal principles, patterns, standards, workflow — applies to all projects |
+| Meta-lode | `~/engineering-lode/` | Engineering principles, patterns, standards, workflow — applies to all projects |
 | Project lode | `<project>/lode/` | Domain knowledge, architecture, invariants — specific to this codebase |
 
 The meta-lode never goes inside the project repo. It is referenced at session start by the engineer, not auto-injected.
@@ -64,7 +66,7 @@ The meta-lode never goes inside the project repo. It is referenced at session st
 ## Seeding a session on an existing project
 
 ```
-Read ~/IdeaProjects/engineering-lode/lode-map.md for my engineering standards.
+Read ~/engineering-lode/lode-map.md for my engineering standards.
 Then read lode/lode-map.md for this project.
 Current task: <one sentence>.
 ```

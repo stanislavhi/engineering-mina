@@ -10,7 +10,6 @@
 
 ## Tests
 - Tests must hit real dependencies at system boundaries, not mocks, when correctness depends on integration behavior
-- Multi-trajectory averaging for stochastic tests — single-trajectory results are unreliable
 - Parametrize envs and configs — never hardcode a single scenario
 
 ## Lode
@@ -22,4 +21,4 @@
 ## Session
 - Session is done when: code is reviewed, lode is updated, CLAUDE.md updated if new conventions, commit made
 - Handover written if session should be resumable in a fresh context
-- Paper sections verified against code if any experiment or physics module changed
+- Consumed planning lodes deleted from `lode/tmp/` — if the plan was implemented, it is scaffolding; the permanent lode files are the record

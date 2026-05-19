@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)https://fjzeit.github.io/coding/lode-coding-basics -->
+<html lang="en-US" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" type="image/x-icon" href="https://fjzeit.github.io/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link rel="preconnect" href="https://cdn.lineicons.com/">
+  <link rel="preload" href="./Getting Started with Lode Coding _ fjzeit.github.io_files/style.css" as="style">
+  <link rel="preload" href="./Getting Started with Lode Coding _ fjzeit.github.io_files/app.js" as="script">
+  <link href="./Getting Started with Lode Coding _ fjzeit.github.io_files/css2" rel="stylesheet" media="all" onload="this.media=&#39;all&#39;; this.onload=null;">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet"></noscript>
+  <link href="./Getting Started with Lode Coding _ fjzeit.github.io_files/css2(1)" rel="stylesheet" media="all" onload="this.media=&#39;all&#39;; this.onload=null;">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,500;1,500&display=swap" rel="stylesheet"></noscript>
+  <link href="./Getting Started with Lode Coding _ fjzeit.github.io_files/lineicons.css" rel="stylesheet" media="all" onload="this.media=&#39;all&#39;; this.onload=null;">
+  <noscript><link href="https://cdn.lineicons.com/5.0/lineicons.css" rel="stylesheet"></noscript>
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Getting Started with Lode Coding | fjzeit.github.io</title>
+<meta name="generator" content="Jekyll v3.10.0">
+<meta property="og:title" content="Getting Started with Lode Coding">
+<meta name="author" content="fj zeit">
+<meta property="og:locale" content="en_US">
+<meta name="description" content="Note: This article was updated on 27 Jan 2026 to cover a stepwise improvement in the approach. The lode-overview.md has been removed and replaced with a system prompt which you can either append on the command line or add to an AGENTS.md or equivalent. The system prompt has been refined to mostly automate the lode method. You no longer need to manually source files to seed the session. Additionally, the agent will find relevant lode documents when it requires them.">
+<meta property="og:description" content="Note: This article was updated on 27 Jan 2026 to cover a stepwise improvement in the approach. The lode-overview.md has been removed and replaced with a system prompt which you can either append on the command line or add to an AGENTS.md or equivalent. The system prompt has been refined to mostly automate the lode method. You no longer need to manually source files to seed the session. Additionally, the agent will find relevant lode documents when it requires them.">
+<link rel="canonical" href="https://fjzeit.github.io/coding/lode-coding-basics">
+<meta property="og:url" content="https://fjzeit.github.io/coding/lode-coding-basics">
+<meta property="og:site_name" content="fjzeit.github.io">
+<meta property="og:image" content="https://fjzeit.github.io/assets/cards/lode-coding.png">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2025-11-30T00:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="twitter:image" content="https://fjzeit.github.io/assets/cards/lode-coding.png">
+<meta property="twitter:title" content="Getting Started with Lode Coding">
+<meta name="twitter:site" content="@fjzeit">
+<meta name="twitter:creator" content="@fj zeit">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"fj zeit"},"dateModified":"2025-11-30T00:00:00+00:00","datePublished":"2025-11-30T00:00:00+00:00","description":"Note: This article was updated on 27 Jan 2026 to cover a stepwise improvement in the approach. The lode-overview.md has been removed and replaced with a system prompt which you can either append on the command line or add to an AGENTS.md or equivalent. The system prompt has been refined to mostly automate the lode method. You no longer need to manually source files to seed the session. Additionally, the agent will find relevant lode documents when it requires them.","headline":"Getting Started with Lode Coding","image":"https://fjzeit.github.io/assets/cards/lode-coding.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://fjzeit.github.io/coding/lode-coding-basics"},"url":"https://fjzeit.github.io/coding/lode-coding-basics"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link rel="stylesheet" href="./Getting Started with Lode Coding _ fjzeit.github.io_files/style.css">
+  <link rel="stylesheet" href="./Getting Started with Lode Coding _ fjzeit.github.io_files/print.css" media="print">
+  <script>
+    // Async load Mermaid with background caching
+    document.addEventListener('DOMContentLoaded', function() {
+      const hasMermaid = document.querySelector('.mermaid, [class*="mermaid"], code.language-mermaid');
+      const isHomePage = window.location.pathname === '/' || window.location.pathname === '/index.html';
+      
+      if (hasMermaid || isHomePage) {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js';
+        script.onload = function() {
+          if (hasMermaid) {
+            mermaid.initialize({
+              startOnLoad: true,
+              theme: 'base',
+              themeVariables: {
+                primaryColor: '#191922',
+                primaryBorderColor: '#3c7c8b',
+                primaryTextColor: '#ddd',
+                lineColor: '#e356a7',
+                fontSize: '14px',
+                fontFamily: 'Noto Sans',
+                mainBkg: '#191922',
+                secondaryColor: '#191922',
+                tertiaryColor: '#191922',
+                noteBkgColor: '#191922',
+                noteTextColor: '#ddd',
+                textColor: '#ddd',
+                nodeBorder: '#BD93F9'
+              }
+            });
+          }
+        };
+        document.head.appendChild(script);
+      }
+    });
+  </script>
+  <script src="./Getting Started with Lode Coding _ fjzeit.github.io_files/app.js"></script>
+</head>
+
+
+
+<body>
+  <header>
+    <div class="heading">
+      <div class="site-title-wrapper">
+        <a href="https://fjzeit.github.io/" class="site-title">fjzeit.github.io</a>
+      </div>
+      <div class="nav-icons">
+        <a href="https://fjzeit.github.io/bio" class="nav-button" aria-label="Biography">
+          <i class="lni lni-user-4" aria-hidden="true"></i>
+        </a>
+        <a href="https://x.com/fjzeit" target="_blank" rel="noopener" class="nav-button" aria-label="Follow on X">
+          <i class="lni lni-x" aria-hidden="true"></i>
+        </a>
+        <a href="https://github.com/fjzeit" target="_blank" rel="noopener" class="nav-button" aria-label="View GitHub profile">
+          <i class="lni lni-github" aria-hidden="true"></i>
+        </a>
+        <button id="theme-toggle" class="nav-button" aria-label="Toggle between light and dark theme">
+          <i class="lni lni-moon-half-right-5" id="theme-icon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  
+  <section style="background-image: url(&#39;/assets/images/lode-coding-optimized.webp&#39;);">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://fjzeit.github.io/" class="breadcrumb-item">Home</a>
+    <span class="breadcrumb-separator">/</span>
+    
+    <a href="https://fjzeit.github.io/lode" class="breadcrumb-item">Lode Coding Toolkit</a>
+    <span class="breadcrumb-separator">/</span>
+    
+    <span class="breadcrumb-current" aria-current="page">Getting Started with Lode Coding</span>
+</nav>
+
+<article class="post" data-url="fjzeit.github.io/coding/lode-coding-basics">
+    <div class="group">Coding</div>
+    <h1>Getting Started with Lode Coding</h1>
+    <div class="print-byline">
+        <i class="lni lni-x"></i>
+        <i class="lni lni-github"></i>
+        @fjzeit - November 30, 2025
+    </div>
+    <div class="print-url">fjzeit.github.io/coding/lode-coding-basics</div>
+    
+    <div class="subtitle" data-date="November 30, 2025">Discipline, ownership, knowledge, productivity</div>
+    
+    <div class="dateLine">
+    <p>
+      <a target="_blank" href="https://x.com/fjzeit">@fjzeit</a> - 
+      
+      
+      Nov 30th, 2025
+       - 
+      
+       10 min read 
+    </p>
+</div>
+
+    
+    <p><em><strong>Note:</strong> This article was updated on 27 Jan 2026 to cover a stepwise improvement in the approach. The lode-overview.md has been removed and replaced with a system prompt which you can either append on the command line or add to an AGENTS.md or equivalent. The system prompt has been refined to mostly automate the lode method. You no longer need to manually source files to seed the session. Additionally, the agent will find relevant lode documents when it requires them.</em></p>
+
+<h2 id="what-problem-does-this-solve">What Problem Does This Solve?</h2>
+
+<p>When you use AI coding assistants, you’ve probably noticed something frustrating: the AI doesn’t truly know your project. It can see your code, but it doesn’t understand your architecture, your naming conventions, or why you made certain decisions. The deeper context, the stuff that lives in your head and your team’s conversations, isn’t accessible to it.</p>
+
+<p>Lode Coding solves this by giving you a flexible approach to capture and share that deeper project knowledge with your AI coding assistant.</p>
+
+<h2 id="the-core-idea">The Core Idea</h2>
+
+<p>Imagine having a body of knowledge about your project. One that is effortlessly created and maintained, that explains how things work, why they’re built that way, and what patterns to follow. Now imagine referencing this body of knowledge whenever you work with your AI coding assistant.</p>
+
+<p>While you can recall why you made a decision in the past your AI coding assistant cannot. The lode bridges this gap by capturing knowledge from previous sessions, giving the AI access to context it would otherwise never have.</p>
+
+<p>That’s Lode Coding.</p>
+
+<p>The word “lode” comes from mining. A lode is a rich vein of valuable ore. Your project’s lode is a rich vein of valuable knowledge, accrued over time as you solve problems and deliver features.</p>
+
+<h2 id="what-goes-in-a-lode">What Goes in a Lode?</h2>
+
+<p>The coding assistant will decide what goes into the lode and you can prompt it for further refinement. A lode is a collection of markdown files (<code class="language-plaintext highlighter-rouge">.md</code>) organized in a folder. These files describe:</p>
+
+<ul>
+  <li><strong>What your project does</strong> and how it’s structured</li>
+  <li><strong>Design decisions</strong> and why you made them</li>
+  <li><strong>Patterns</strong> you use repeatedly</li>
+  <li><strong>How things connect</strong> to each other</li>
+  <li><strong>Lessons learned</strong> from past problems</li>
+  <li><strong>Useful Historical</strong> gathered during sessions</li>
+</ul>
+
+<p>You don’t write these files manually. They emerge as a byproduct of your design, planning, and implementation conversations with the AI. You’re not setting out to write documentation. You’re solving problems, and the lode captures what you learn along the way.</p>
+
+<h2 id="the-lode-structure">The Lode Structure</h2>
+
+<p>The coding agent will create this if it does not exist. It will also populate and maintain the lode content.
+You do not have to do anything other than ensure that you enrich your agent via one of the following methods:</p>
+
+<ul>
+  <li>using the claude script in the <a href="https://github.com/fjzeit/lode">lode repo</a></li>
+  <li>placing the contents of <a href="https://github.com/fjzeit/lode/blob/main/prompts/SystemPrompt.txt">SystemPrompt.txt</a> in your project’s AGENTS.md (or vendor-specific equivalent)</li>
+</ul>
+
+<p>A typical baseline structure that the agent will create looks like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>project/
+└── lode/
+    ├── summary.md            # What is this project?
+    ├── terminology.md        # What is this project?
+    ├── practices.md          # Patterns and practices relevant to this project
+    ├── lode-map.md           # hierarchical index of all lode files
+    ├── plans/                # roadmaps &amp; TODOs
+    ├── tmp/                  # git-ignored session scraps
+    └── [any-domain]/         # e.g. parser/, auth/, ui/, billing/
+        └── summary.md + *.md # one focused topic per file (kebab-case)
+</code></pre></div></div>
+
+<p>The structure and content will grow as you orchestrate development.</p>
+
+<h2 id="conversational-orchestration">Conversational Orchestration</h2>
+
+<p>Conversational orchestration is key to the success of this method. You converse with the agent as if you
+were pairing or mentoring a junior or mid-level colleague. A unique colleague at that, one who types
+extremely fast, has considerable knowledge of languages, protocols, and other theory, but lacks any experience in building quality sustainable software and is prone to making foolish mistakes.</p>
+
+<p>Converse with the agent in this manner and you will naturally provide the level of detail required to 
+enrich the session, resulting in more productive output and high quality information placed in the lode.</p>
+
+<h3 id="planning">Planning</h3>
+
+<p>Instead of writing markdown files up front, behave like you would if you were coding organically.
+Ensure you have a good understanding of the requirements, a reasonable idea about the overarching design,
+and a mental list of steps you plan to implement, as well as the checkpoints you’ll use to verify results.</p>
+
+<p>Conduct a two-way conversation with the agent as if it were a colleague. Explain the problem, your vision, plan, and other pertinent details. The two-way conversation is important because you receive feedback from the agent about its understanding and the opportunity to correct it. This is considerably more effective than up-front detailed hand-written markdown.</p>
+
+<p>If your agent has a planning mode you should use it for this step as it will result in a comprehensive plan you can review before starting.</p>
+
+<p>When the agent presents you with a plan you should review it and provide feedback, ask clarifying questions, and if necessary continue the conversation to raise the quality of the plan. No different to mentoring a colleague.</p>
+
+<p>Once you’re happy. It’s time to implement.</p>
+
+<h3 id="implementation">Implementation</h3>
+
+<p>This phase has become a lot simpler since Q4 2025 when agents and models seemed to take a dramatic step forward in ability. In the following I will present the more controlling approach but you should find that you can relax a little more and leverage the benefits of these new agent and model capabilities.</p>
+
+<p>By now you should have been presented with a plan. One that maps well to the vision and instruction you provided during planning. <em>*This is not the time to go grab a cup of tea*</em>. This is the time to work.</p>
+
+<p>Our primary goal is to ensure we have quality, maintainable, and acceptable code by the end of the session. No long rework, no manual refactors or clean up.</p>
+
+<p>Keep your agent’s permissions as tight as possible. How tight is going to depend on the complexity of the
+work at hand, your comfort with the lode coding method, and your level of trust with the model and agent.</p>
+
+<ul>
+  <li>Watch the agent as it works</li>
+  <li>Review every file change</li>
+  <li>Intervene when appropriate</li>
+</ul>
+
+<p><em>Intervention</em> is important. If you see the agent start to do something that is unacceptable, hit the ESC key
+and have a pep talk with it. This might involve asking it what it’s doing, or it might just be a straightforward correction.</p>
+
+<p>Correcting via conversation is important in lode coding. The agent will automatically update the lode on completing work. So it’s important that any clarifications or direction changes are provided to the agent if you want those retained for future sessions.</p>
+
+<h3 id="the-iteration-cycle">The Iteration Cycle</h3>
+
+<p>Planning and implementation aren’t phases you complete once. They form a tight cycle: plain, decide, review, implement + intervene, repeat. The agent will automatically update the lode as it goes.</p>
+
+<p>Work with small incremental changes. Avoid trying to one-shot anything, especially entire features. Work to your own pace. Don’t let the marketing hype push you into trying to 100x your work. Speed is an inherent properly of coding agents, but your primary goal here is to retain full understanding of the code and to enforce a level of quality that encourages sustainability and changeability.</p>
+
+<h3 id="session-handover">Session Handover</h3>
+
+<p>Sometimes its helpful to move an implementation to a fresh session. To do this simply ask the agent to create a handover lode. It will then create a lode in <code class="language-plaintext highlighter-rouge">lode/plan/</code> and leave handover instructions for the next session. You can resume a handover by simply mentioning the handover file in your first prompt:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>   resume from lode/plans/name-of-handover.md
+</code></pre></div></div>
+
+<p>It’s useful to not include an @ prefix when doing this.</p>
+
+<h2 id="lode-maintenance">Lode Maintenance</h2>
+
+<p>From time to time you will want to conduct a lode audit. You can do this by simply asking the agent:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>audit the lode and ensure it correctly describes the system as implemented
+</code></pre></div></div>
+
+<p>The agent will conduct an interactive review with you and update the lode.</p>
+
+<h2 id="merging">Merging</h2>
+
+<p>As far as merging goes, the agent is quite capable of looking at the two branches and reconciling the lode after you have conducted the merge. If you have any lode merge conflicts, just accept the incoming changes and then explain to the agent that it should resolve any inconsistencies in the lode. Provide helpful information relating to relevant branches or commits. The agent will do most of the work for you and verify the lode is correct.</p>
+
+<h2 id="existing-projects">Existing Projects</h2>
+
+<p>Lode Coding works with existing projects. When you start a lode coding session the agent will attempt to read the lode. If the lode does not exist, it will ask you if it can create one. Accept this request. The agent will examine the project and create the baseline lode structure.</p>
+
+<p>If your project is relatively small the agent might then add additional lode files to give itself full coverage but in most cases it will suggest updating the lode as it goes.</p>
+
+<p>If you want a full lode created you can simply ask the agent for one. Large lode creation is better done in phases so be sure to enter planning mode and have the agent work in tranches. Create a fresh session for each tranch. Also, watch your token usage. :)</p>
+
+<h2 id="additional-thoughts">Additional Thoughts</h2>
+
+<h3 id="own-the-code">Own the Code</h3>
+
+<p>AI coding assistants are tools, not authors. When code goes into your project, it becomes your responsibility. Bugs, security issues, maintenance: all yours.</p>
+
+<p>Lode Coding forces you to stay engaged. You’re not copying and pasting blindly. You’re not feeding in
+a markdown requirements document and hoping for the best. You’re undertaking context management, then you’re reviewing, understanding, and accepting only what you’d be comfortable defending.</p>
+
+<h3 id="knowledge-compounds">Knowledge Compounds</h3>
+
+<p>Every session adds to your lode. Over time, your AI coding assistant becomes remarkably effective because it has access to rich, accurate context about your project. The assistant will also proactively refresh knowledge when it becomes stale due to change, and add missing information as gaps are discovered.</p>
+
+<p>Every new session, the AI will already know your conventions, your architecture, and your preferences.</p>
+
+<h3 id="tools-change-knowledge-stays">Tools Change, Knowledge Stays</h3>
+
+<p>Today you might use Claude Code. Tomorrow it might be something else. Your lode is markdown files. They work with any AI tool that can read text. You can even use multiple tools simultaneously: developing on your desktop with one assistant while submitting issues for automatic completion by another. Both have access to the same rich information, and you can reference lode files in your issue text as well.</p>
+
+<p>You’re not locked in. Your knowledge investment stays with you regardless of what tooling you use.</p>
+
+<h2 id="getting-started-today">Getting Started Today</h2>
+
+<p>Visit the <a href="https://github.com/fjzeit/lode">Lode Coding Repo</a> and either clone it and run the <code class="language-plaintext highlighter-rouge">lode</code> script  to start, or use the custom agent in Anthropic’s Claude Code or Github’s Copilot, or grab the <a href="https://github.com/fjzeit/lode/tree/main/prompts">System Prompt</a>, and save it in your AGENTS.md.</p>
+
+<p>That’s it. You’re ready to Lode Coding.</p>
+
+<h2 id="further-reading">Further Reading</h2>
+
+<p>Once you’re comfortable with the basics, explore these resources for deeper insight.</p>
+
+<h3 id="core-resources">Core Resources</h3>
+
+<ul>
+  <li><a href="https://github.com/fjzeit/lode">Lode Repo</a>: Current prompt and scripts</li>
+  <li><a href="https://fjzeit.github.io/lode">Lode Coding Toolkit</a>: The home for all Lode Coding resources</li>
+</ul>
+
+<h3 id="articles">Articles</h3>
+
+<ul>
+  <li><a href="https://fjzeit.github.io/coding/lode-coding">Lode Coding</a>: The original methodology and workflow patterns</li>
+  <li><a href="https://fjzeit.github.io/coding/lode-coding-revisited">Lode Coding Revisited</a>: Refinements and lessons learned from practice</li>
+</ul>
+
+<p><br></p>
+
+<div class="artsoclink">
+<a href="https://x.com/fjzeit/status/1994984945413165160"><i class="lni lni-thumbs-up-3"></i></a>
+&nbsp;&nbsp;
+<a href="https://x.com/fjzeit/status/1994984945413165160"><i class="lni lni-comment-1"></i></a>
+&nbsp;&nbsp;
+<a href="https://x.com/fjzeit/status/1994984945413165160"><i class="lni lni-x"></i></a>
+</div>
+
+
+</article>
+
+<nav class="post-navigation" aria-label="Post navigation">
+    <div class="nav-links">
+        
+        <a href="https://fjzeit.github.io/coding/lode-coding-revisited" class="nav-previous" rel="prev">
+            <span class="nav-direction">← Previous</span>
+            <span class="nav-title">Lode Coding Revisited</span>
+        </a>
+        
+        
+        
+        <a href="https://fjzeit.github.io/lode/lode-vs-raw" class="nav-next" rel="next">
+            <span class="nav-direction">Next →</span>
+            <span class="nav-title">Lode Coded Project vs Raw Code</span>
+        </a>
+        
+    </div>
+</nav>
+
+  </section>
+  
+  <footer class="copyright">
+    <p>© 2026 fj zeit. All rights reserved.</p>
+  </footer>
+
+
+
+</body></html>

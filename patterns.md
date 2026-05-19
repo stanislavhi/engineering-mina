@@ -21,7 +21,3 @@
 - Think adversarially about failure modes
 - Identify constraints that were skipped
 
-## Distributed systems
-- Event-driven architecture with DDD bounded contexts
-- Kafka for async messaging, Flink/Spark for stream processing
-- Reactive programming for high-throughput, low-latency services

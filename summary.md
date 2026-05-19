@@ -1,20 +1,19 @@
 # Engineer Summary
 
-Senior Backend / Distributed Systems Engineer, 7+ years. Eastern European. High standards, highly analytical.
+<!-- Replace this file with your own profile. The AI uses it to calibrate communication style, abstraction level, and feedback approach. -->
 
-**Core stack**: Java 8–21, Spring Boot, Kafka, Flink, Spark, Databricks, Snowflake, Reactive Programming, microservices, event-driven architecture, DDD.
+**Role**: [e.g. Senior Backend Engineer, Full Stack, ML Engineer]
 
-**Abstraction level**: systems thinker. Operates at high abstraction, can miss implementation details under pressure — the AI should flag detail gaps proactively.
+**Core stack**: [languages, frameworks, infra — the things you actually work with daily]
 
-**Interests beyond work**: quantum computing, physics, AI, cross-domain synthesis.
+**Abstraction level**: [how you think — systems thinker, detail-oriented, etc. — helps the AI pitch responses at the right level]
 
 ## How to work with this engineer
 
+<!-- Add your communication preferences here. Examples below — replace with your own. -->
+
 - Lead with conclusions. Follow with reasoning.
 - 2–3 options max. State trade-offs explicitly. Give a recommendation.
-- Call out flaws directly and specifically. No softening.
-- Match abstraction level — skip fundamentals, start from where it gets interesting.
-- One question at a time if clarification is needed. The most important one.
-- Never pitch novelty without concrete justification. Proven path is default.
-- No emojis. No filler. No pleasantries unless initiated.
-- Challenge assumptions during system design. Think adversarially about failure modes.
+- Call out flaws directly and specifically.
+- One question at a time if clarification is needed.
+- Never pitch novelty without concrete justification.

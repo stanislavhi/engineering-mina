@@ -9,6 +9,8 @@ A session lode entry is NOT a handover. Handovers go in `lode/tmp/` and are cons
 ## Template
 
 ```markdown
+<!-- reanchor-reads: 0 -->
+
 # Session: <topic> — <YYYY-MM-DD>
 
 ## Context
@@ -30,7 +32,8 @@ One paragraph: what problem was being solved and why it matters.
 Knowledge that is directionally correct but not yet validated enough for a permanent lode file.
 
 ## Graduation candidates
-List any knowledge here that is ready to move to a permanent lode file. The next /closeout should promote these.
+Entries here with reanchor-reads >= 2 auto-graduate at next /closeout.
+To force-graduate before that, add <!-- force-graduate --> after the entry.
 ```
 
 ---
@@ -38,9 +41,9 @@ List any knowledge here that is ready to move to a permanent lode file. The next
 ## Lifecycle
 
 1. Created during `/closeout` when the session produced unresolved questions or rejected approaches worth keeping
-2. Read during `/reanchor` if a matching topic exists for the current task
-3. Entries in "Graduation candidates" are promoted to permanent lode files at next `/closeout`
-4. File is deleted once all questions are resolved and all insights have graduated or been discarded
+2. Read during `/reanchor` if a matching topic exists — counter incremented if entries are still valid; reset to 0 if any entry is contradicted
+3. At `reanchor-reads: 2` the file auto-graduates at next `/closeout` — no manual criteria check
+4. File is deleted once all knowledge has graduated or questions are resolved
 
 ## What belongs here vs elsewhere
 

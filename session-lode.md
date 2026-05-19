@@ -85,45 +85,75 @@ Session ends
 | Lifetime | Until knowledge graduates or question resolves | Deleted at next closeout |
 | Read by | `/reanchor` when topic matches | `/reanchor` always at session start |
 
-## Example — real session lode (from thesis project)
+## Example — session lode for an event-driven service
 
-A session that tested three σ proxy approaches for a thermodynamic bound. All three failed for distinct reasons:
+A session investigating idempotency handling for an order-processing Kafka consumer. Two approaches tried, both failed for distinct reasons:
 
 ```markdown
+<!-- reanchor-reads: 0 -->
+
+# Session: order-consumer idempotency — 2026-05-19
+
+## Context
+OrderConsumerService processes payment events from the `payments.completed` topic.
+Duplicate delivery causing double-fulfillment in staging. Need idempotency at the
+consumer level without adding a synchronous DB round-trip to the hot path.
+
 ## Approaches tried
 
-### Hidden-layer split
-- Splits hidden layer in half; feeds mean activations as (q,p)
-- Independent of ε_self — passes the circularity check
-- Failure: both halves are post-ReLU activations of the same type.
-  Mean activations track each other → F ≈ 0 by symmetry → σ ≈ 0.
-  k_measured max=0.04. Never reached k_min=3.5.
+### Redis TTL deduplication
+- Store event ID in Redis with TTL = max expected redelivery window (24h)
+- Check on consume; skip if present
+- Failure: Redis unavailable during failover caused all events to be processed
+  (fail-open behaviour). Unacceptable for financial events. Would need fail-closed
+  logic which adds latency we cannot afford on this topic.
 
-### Population weight-norm dispersion
-- q_t = sigmoid(std(weight_norms) / scale) — real non-trivial signal
-- Failure: σ_basin peaks at 0.177, k_basin max=0.97. Still 3.6× below k_min.
-```
+### Outbox pattern on the consumer side
+- Write event ID + processed flag to `order_idempotency` table inside the same
+  transaction as the fulfillment write
+- Failure: fulfillment write targets a read replica during peak; transactional
+  idempotency check against replica caused stale-read false negatives under load.
+  Replica lag > 200ms observed in prod load tests.
 
-The session lode captures the exact failure mode of each approach. A future session sees this and skips repeating them. It also records the open blocker:
-
-```markdown
 ## Unresolved questions
-- [ ] Which agent state variables map to (q,p) in the Caldeira-Leggett
-  Hamiltonian? Currently no principled mapping exists for a neural ES substrate.
-  Required for a rigorous Theorem 1 test.
+- [ ] Can we promote `order_idempotency` checks to primary-only reads without
+  triggering the connection pool saturation we saw in Q1? Needs load test.
+- [ ] Is Kafka exactly-once semantics (EOS) viable here given the mixed producer
+  versions in the pipeline? Check with platform team.
+
+## Partial insights
+Fail-open deduplication is a hard no for financial events regardless of latency benefit.
+Any solution must be fail-closed — prefer processing delay over duplicate processing.
 ```
 
-That question lives in the session lode until someone answers it — at which point it either becomes a permanent lode file entry or gets deleted as resolved.
+The session lode captures the exact failure mode of each approach. A future session working on this consumer reads the file via `/reanchor` and skips both dead ends immediately.
 
 ## Graduation — how knowledge moves from staging to permanent
 
-### Graduation criteria (all three must be true)
+### The mechanic: graduation by use
 
-1. **Validated** — the knowledge has been confirmed by at least one concrete outcome: a passing test, a successful run, a repeatable observation, or an explicit decision that won't be revisited.
-2. **Stable** — the system it describes has not changed since the insight was written. If the code moved, the insight needs re-checking before it graduates.
-3. **Reusable** — a future session working on the same area would benefit from knowing this. If it's only relevant to one throwaway experiment, delete it instead.
+Graduation is not a judgment call at closeout. It is a byproduct of `/reanchor` reads.
 
-A "graduation candidate" that fails any of the three stays in the session lode with a note on what would promote it.
+Each session lode file carries a read counter on the first line:
+```
+<!-- reanchor-reads: 0 -->
+```
+
+Every time `/reanchor` reads this file and finds the entries still valid (not contradicted by current code or decisions), it increments the counter. At `reanchor-reads: 2` the entire file is treated as a graduation candidate at the next `/closeout` — no further criteria check needed.
+
+If `/reanchor` reads the file and finds an entry contradicted, it corrects or removes that entry and resets the counter to 0. The clock restarts.
+
+This means: knowledge that survives two real sessions of use without being invalidated is ready to be permanent. Knowledge that contradicts reality gets cleaned up immediately rather than rotting.
+
+### Graduation criteria (for manual override only)
+
+If you want to force-graduate an entry before two `/reanchor` reads, all three must be true:
+
+1. **Validated** — confirmed by a concrete outcome: passing test, successful run, explicit decision.
+2. **Stable** — the system it describes has not changed since the insight was written.
+3. **Reusable** — a future session on the same module would benefit from knowing this.
+
+Add `<!-- force-graduate -->` on the line after the entry to trigger this at next `/closeout`.
 
 ### Where does graduated knowledge land?
 
@@ -147,16 +177,18 @@ Match the knowledge type to the permanent file:
 
 ### Example
 
-Session lode graduation candidate:
+Session lode graduation candidate (from the order-consumer example above):
 ```
-- σ_act has no first-principles CL derivation — do not attempt k_theory analytically.
-  Validated: tried it, k_theory depended on hardcoded sigma_act_typical=0.1.
+Fail-open deduplication is a hard no for financial events regardless of latency benefit.
+Any solution must be fail-closed — prefer processing delay over duplicate processing.
+<!-- force-graduate -->
 ```
 
-Graduates to `CLAUDE.md` conventions as:
+Graduates to `lode/order-consumer/idempotency.md` as:
 ```
-- **No k_theory derivation exists**: σ_act (activation variance) is not a quantity
-  in the Caldeira-Leggett Hamiltonian. The only valid k is k_measured from empirical runs.
+Deduplication for financial event consumers must be fail-closed. A Redis or cache
+outage must cause processing to pause, not to proceed without the idempotency check.
+Latency cost is acceptable; duplicate financial processing is not.
 ```
 
 Note the transformation: the session lode records what was learned and how. The permanent file states the rule, present tense, no history.

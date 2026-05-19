@@ -1,6 +1,6 @@
 # Engineering Lode — Index
 
-Personal engineering meta-lode. Tool-agnostic. Reference at the start of any session on any project.
+Engineering meta-lode. Tool-agnostic. Reference at the start of any session on any project.
 
 ## Files
 
@@ -19,9 +19,10 @@ Personal engineering meta-lode. Tool-agnostic. Reference at the start of any ses
 - [`templates/lode-map.md`](templates/lode-map.md) — starter template for `lode/lode-map.md`
 - [`session-lode.md`](session-lode.md) — what session lodes are, why they exist, full lifecycle with examples
 - [`session-lode-template.md`](session-lode-template.md) — blank template for creating a session lode
-- [`bootstrap.md`](bootstrap.md) — how to onboard any new project with this meta-lode
+- [`getting-started-quick.md`](getting-started-quick.md) — 5-minute setup: no prior knowledge needed
+- [`bootstrap.md`](bootstrap.md) — full onboarding guide: automated + manual options
 - [`new-project.sh`](new-project.sh) — scaffold script: creates lode/ structure, injects system prompt, installs Copilot agent
-- [`copilot-agent.md`](copilot-agent.md) — Copilot custom agent with engineer profile baked in
+- [`copilot-agent.md`](copilot-agent.md) — Copilot custom agent (add your engineer profile before use)
 - [`prompts/system-prompt.txt`](prompts/system-prompt.txt) — bundled Lode Coding system prompt (no external dependency)
 - [`README.md`](README.md) — entry point: what this is, setup, usage
 - [`lode/plans/next-steps.md`](lode/plans/next-steps.md) — open items: GitHub push, team evangelism, workflow extensions

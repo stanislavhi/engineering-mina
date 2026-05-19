@@ -1,1 +1,3 @@
-tmp/
+lode/tmp/
+!lode/
+!lode/**

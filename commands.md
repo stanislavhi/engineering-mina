@@ -18,8 +18,8 @@ Copy to `.claude/commands/` in the project root. Claude Code discovers any `.md`
 
 ```bash
 mkdir -p .claude/commands
-cp ~/IdeaProjects/engineering-lode/commands/closeout.md .claude/commands/closeout.md
-cp ~/IdeaProjects/engineering-lode/commands/reanchor.md .claude/commands/reanchor.md
+cp ~/engineering-lode/commands/closeout.md .claude/commands/closeout.md
+cp ~/engineering-lode/commands/reanchor.md .claude/commands/reanchor.md
 ```
 
 Invoke with `/closeout` and `/reanchor` in the chat input.
@@ -34,8 +34,8 @@ Cursor exposes custom prompts via `.cursor/rules/` (project-level) or `~/.cursor
 
 ```bash
 mkdir -p .cursor/rules
-cp ~/IdeaProjects/engineering-lode/commands/closeout.md .cursor/rules/closeout.mdc
-cp ~/IdeaProjects/engineering-lode/commands/reanchor.md .cursor/rules/reanchor.mdc
+cp ~/engineering-lode/commands/closeout.md .cursor/rules/closeout.mdc
+cp ~/engineering-lode/commands/reanchor.md .cursor/rules/reanchor.mdc
 ```
 
 In Cursor chat, reference the rule explicitly: `"Run the closeout rule"` or `"Apply @closeout"` depending on Cursor version. Cursor does not have a `/command` shorthand — you prompt the rule by name.
@@ -51,7 +51,7 @@ Copilot supports custom agents via `~/.copilot/agents/`. Each `.agent.md` file i
 The bundled `copilot-agent.md` in this repo already includes the lode workflow. To add the commands as explicit instructions inside that agent, append the closeout/reanchor steps to `copilot-agent.md` under an `## Instructions` section.
 
 ```bash
-cp ~/IdeaProjects/engineering-lode/copilot-agent.md ~/.copilot/agents/lode.agent.md
+cp ~/engineering-lode/copilot-agent.md ~/.copilot/agents/lode.agent.md
 ```
 
 Invoke in Copilot chat with `@lode closeout` or `@lode reanchor`.
