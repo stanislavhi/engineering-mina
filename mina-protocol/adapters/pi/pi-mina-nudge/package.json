@@ -1,0 +1,14 @@
+{
+  "name": "pi-mina-nudge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Status-line reminder, plus a model nudge when the user confirms the work and the repo's mina/ project memory is older than changed files.",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./boundary/index.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
