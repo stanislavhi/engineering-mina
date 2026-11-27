@@ -97,6 +97,10 @@ For non-trivial work, Mina uses a two-session loop:
 1. **Plan.** Produce a structured plan ([`docs/plan-template.md`](./docs/plan-template.md)) — objective, requirements, acceptance criteria, constraints, the explicit set of files execution may touch, and `path:line` pointers to authoritative code.
 2. **Execute from the plan.** A fresh session implements from the plan. For high-risk changes, an optional strict boundary is available ([`docs/boundary-contract.md`](./docs/boundary-contract.md)).
 
+## Credits
+
+Mina adapts the [Lode Coding](https://fjzeit.github.io/lode) method by FJ Zeit to engineering work. Parts of `MINA.md` come from [`fjzeit/lode`](https://github.com/fjzeit/lode) under the MIT License; see [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md).
+
 ## License
 
-See [`LICENSE`](./LICENSE).
+[PolyForm Noncommercial 1.0.0](../LICENSE.md): free for personal, research and noncommercial use. Commercial use needs a separate license from the author.
