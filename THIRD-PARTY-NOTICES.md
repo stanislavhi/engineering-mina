@@ -2,16 +2,12 @@
 
 ## Lode Coding by FJ Zeit
 
-Mina is an engineering adaptation of the Lode Coding method by FJ Zeit (https://fjzeit.github.io/lode, https://github.com/fjzeit/lode). The following files contain substantial portions of `prompts/SystemPrompt.txt` from that repository and remain available under its MIT License, reproduced below:
+Mina extends the Lode Coding method by FJ Zeit (https://fjzeit.github.io/lode, https://github.com/fjzeit/lode). The following files contain substantial portions of `prompts/SystemPrompt.txt` from that repository, used under its MIT License, reproduced below:
 
-- `prompts/system-prompt.txt`
-- `copilot-agent.md`
-- `mina-protocol/MINA.md`
-- `mina-protocol/adapters/claude-code/mina-agent.md`
-- `live-pi-snapshot/agents/mina.md`
-- `live-pi-snapshot/append/mina.md`
+- `MINA.md`
+- `adapters/claude-code/mina-agent.md`
 
-The PolyForm Noncommercial License in `LICENSE.md` covers the rest of this repository and the changes made to these files. It does not restrict the portions taken from Lode Coding, which anyone may use under the MIT License.
+The rest of this repository, and the changes made to these files, are under the MIT License in `LICENSE`.
 
 ```
 MIT License
@@ -36,7 +32,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-## Saved articles in `docs/`
-
-The HTML files in `docs/` are saved copies of articles by FJ Zeit from https://fjzeit.github.io, kept for reference. They are not covered by `LICENSE.md` or by the MIT License above, and must be removed before this repository is published.
