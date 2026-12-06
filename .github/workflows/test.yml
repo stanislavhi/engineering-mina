@@ -1,0 +1,34 @@
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: mina-check tests on Node 18 (minimum supported)
+        run: cd tools/mina-check && node --test test/*.test.mjs
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: mina-check tests
+        run: cd tools/mina-check && node --test test/*.test.mjs
+      - name: pi-mina-nudge tests
+        run: cd adapters/pi/pi-mina-nudge && node --experimental-strip-types --test test/*.test.ts
+      - name: Example Mina passes the checker
+        run: node tools/mina-check/mina-check.mjs --mina examples/mina --strict
+      - name: mina-agent.md matches MINA.md
+        run: diff <(awk 'f>=2{print} /^---$/{f++}' adapters/claude-code/mina-agent.md) MINA.md
