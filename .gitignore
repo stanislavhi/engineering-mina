@@ -1,3 +1,2 @@
-lode/tmp/
-!lode/
-!lode/**
+node_modules/
+.DS_Store

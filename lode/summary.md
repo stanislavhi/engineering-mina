@@ -1,5 +1,0 @@
-# Project Summary
-
-`engineering-lode` is a portable meta-toolkit for the Lode Coding method — a structured AI-assisted development workflow where all persistent project knowledge lives in a markdown repository called the lode. It provides: the Lode Coding system prompt (`prompts/system-prompt.txt`) that is injected into any project's `CLAUDE.md`, a bootstrap script (`new-project.sh`) that scaffolds the lode structure and installs slash commands, two session management commands (`/closeout`, `/reanchor`), lode file templates, and reference docs covering principles, patterns, standards, antipatterns, and workflow. Claude Code and GitHub Copilot CLI are fully automated via `new-project.sh`; Cursor is partially supported (`.mdc` rules require manual YAML frontmatter to activate); JetBrains has documentation only. The critical constraint: this repo is the source of truth for the method itself — changes here propagate to all downstream projects via `new-project.sh` and manual re-injection.
-
-<!-- lode-anchor: e2e8c17 -->
