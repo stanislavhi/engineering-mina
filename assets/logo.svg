@@ -1,15 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <title>Mina</title>
-  <polygon points="3,56 19,10 25,56" fill="#2DD4BF"/>
-  <polygon points="19,10 32,32 32,56 25,56" fill="#0F766E"/>
-  <polygon points="32,32 45,10 51,56 32,56" fill="#14B8A6"/>
-  <polygon points="45,10 61,56 51,56" fill="#115E59"/>
+  <defs>
+    <linearGradient id="litL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient>
+    <linearGradient id="litR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#14B8A6"/></linearGradient>
+    <linearGradient id="shL" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#0B524C"/></linearGradient>
+    <linearGradient id="shR" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#115E59"/><stop offset="1" stop-color="#0A3F3B"/></linearGradient>
+    <pattern id="hatch" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <line x1="0" y1="0" x2="0" y2="2" stroke="#06302C" stroke-width="0.45" stroke-opacity="0.4"/>
+    </pattern>
+    <radialGradient id="glow"><stop offset="0" stop-color="#FCD34D" stop-opacity="0.9"/><stop offset="1" stop-color="#FCD34D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020617"/><stop offset="1" stop-color="#1E293B"/></linearGradient>
+  </defs>
+
+  <!-- sunlit faces -->
+  <polygon points="3,56 19,10 25,56" fill="url(#litL)"/>
+  <polygon points="32,32 45,10 51,56 32,56" fill="url(#litR)"/>
+  <!-- cast shadow of the left peak into the valley -->
+  <polygon points="32,32 36.5,40 40,56 32,56" fill="#0F766E" fill-opacity="0.6"/>
+  <polygon points="32,32 36.5,40 40,56 32,56" fill="url(#hatch)" opacity="0.6"/>
+  <!-- shadow faces with rock texture -->
+  <polygon points="19,10 32,32 32,56 25,56" fill="url(#shL)"/>
+  <polygon points="19,10 32,32 32,56 25,56" fill="url(#hatch)"/>
+  <polygon points="45,10 61,56 51,56" fill="url(#shR)"/>
+  <polygon points="45,10 61,56 51,56" fill="url(#hatch)"/>
+  <!-- snow -->
   <polygon points="19,10 15,21.5 17.4,19.4 20.5,21.5" fill="#F0FDFA"/>
   <polygon points="19,10 20.5,21.5 22.8,19.6 24.85,19.9" fill="#99F6E4"/>
   <polygon points="45,10 39.2,19.9 42.6,19.2 46.5,21.5" fill="#F0FDFA"/>
   <polygon points="45,10 46.5,21.5 47.8,19.6 49,21.5" fill="#99F6E4"/>
+  <!-- outline -->
   <polygon points="3,56 19,10 32,32 45,10 61,56" fill="none" stroke="#0B3B37" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M24 56 V46 a8 8 0 0 1 16 0 V56 Z" fill="#0B1220"/>
-  <path d="M24 56 V46 a8 8 0 0 1 16 0 V56" fill="none" stroke="#F5B83D" stroke-width="2.5" stroke-linejoin="round"/>
-  <polygon points="32,45.5 35,49.2 32,53 29,49.2" fill="#CCFBF1"/>
+
+  <!-- mine portal -->
+  <g transform="translate(32,56) scale(1.12) translate(-32,-56)">
+  <polygon points="25.2,56 26.2,43 37.8,43 38.8,56" fill="url(#deep)"/>
+  <circle cx="32" cy="46.6" r="5" fill="url(#glow)"/>
+  <!-- rails into the tunnel -->
+  <g stroke-linecap="round">
+    <line x1="27.6" y1="55.4" x2="30.6" y2="48.6" stroke="#CBD5E1" stroke-width="0.7"/>
+    <line x1="36.4" y1="55.4" x2="33.4" y2="48.6" stroke="#CBD5E1" stroke-width="0.7"/>
+    <line x1="27.9" y1="54" x2="36.1" y2="54" stroke="#A16207" stroke-width="0.8"/>
+    <line x1="28.8" y1="52" x2="35.2" y2="52" stroke="#A16207" stroke-width="0.7"/>
+    <line x1="29.7" y1="50.2" x2="34.3" y2="50.2" stroke="#A16207" stroke-width="0.6"/>
+  </g>
+  <!-- ore glint deep inside -->
+  <polygon points="35.6,45.4 36.5,46.6 35.6,47.8 34.7,46.6" fill="#CCFBF1"/>
+  <!-- timber posts -->
+  <polygon points="23.2,56 24.4,42.6 26.6,42.6 25.8,56" fill="#B45309"/>
+  <polygon points="40.8,56 39.6,42.6 37.4,42.6 38.2,56" fill="#92400E"/>
+  <g stroke="#78350F" stroke-width="0.35">
+    <line x1="24.6" y1="44" x2="24.1" y2="54.5"/><line x1="39.4" y1="44" x2="39.9" y2="54.5"/>
+  </g>
+  <!-- lintel beam -->
+  <rect x="21.6" y="40" width="20.8" height="3.2" rx="0.6" fill="#92400E"/>
+  <rect x="21.6" y="40" width="20.8" height="1" rx="0.5" fill="#D97706"/>
+  <!-- corner braces -->
+  <g stroke="#78350F" stroke-width="0.9" stroke-linecap="round">
+    <line x1="26.4" y1="46" x2="28.8" y2="43.4"/><line x1="37.6" y1="46" x2="35.2" y2="43.4"/>
+  </g>
+  <!-- lantern -->
+  <line x1="32" y1="43.2" x2="32" y2="45" stroke="#1E293B" stroke-width="0.4"/>
+  <rect x="31" y="45" width="2" height="2.6" rx="0.5" fill="#F5B83D" stroke="#78350F" stroke-width="0.35"/>
+  </g>
 </svg>

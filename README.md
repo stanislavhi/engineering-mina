@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.svg" alt="Mina logo: two mountain peaks forming an M, with a mine entrance between them" width="112"></p>
+<p align="center"><img src="assets/logo.svg" alt="Mina logo: two sunlit mountain peaks forming an M, with a timber mine entrance between them" width="112"></p>
 
 <h1 align="center">Mina</h1>
 
