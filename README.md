@@ -76,9 +76,9 @@ Mina does not assume a style. At bootstrap it inspects the codebase, infers the 
 - **Anchor** (start) — reads `mina-map.md`, `summary.md`, `terminology.md`.
 - **Every task** — the map is an index, not a read. Before editing an area, the assistant opens the Mina file whose "read when" matches the task. Before writing code it lists the helpers it found to reuse (or "none found"). Before saying done it reviews its own diff against `practices.md`.
 - **Re-anchor** (mid-session) — when context drifts or you switch sub-tasks, discards speculative context and reloads from the map.
-- **Settle** (every confirmation, and at session end) — updates touched files to current state, records decisions and rejected options, strips historical narration, checks every map line has its trigger, graduates `tmp/` files. At session end it also writes a handover if work is unfinished.
+- **Settle** (every confirmation, and at session end) — updates touched files to current state, records decisions and rejected options, strips historical narration, checks every map line has its trigger, runs [`mina-check`](./tools/mina-check) if available, graduates `tmp/` files. At session end it also writes a handover if work is unfinished.
 
-Review findings become antipatterns in `practices.md`, so the same mistake is not made twice. If your repo does not track `mina/`, give it its own git history.
+Review findings become antipatterns in `practices.md`, so the same mistake is not made twice. If your repo does not track `mina/`, give it its own git history, and end each Mina commit with a `Code-Commit: <sha>` trailer naming the code commit it describes, so `mina-check` can tell which Mina files are outdated.
 
 ## Using it with your tool
 
