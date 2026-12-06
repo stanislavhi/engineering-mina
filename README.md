@@ -90,6 +90,13 @@ The method is one file, [`MINA.md`](./MINA.md). Put it where your assistant read
 
 Adapters are optional conveniences. The method does not depend on any of them.
 
+## Keeping it honest
+
+An unfed Mina rots silently. Two optional tools catch it:
+
+- [`tools/mina-check/`](./tools/mina-check) — a dependency-free checker: broken `path:line` pointers and links, map gaps and missing triggers, oversized files, and Mina files whose code changed since their last update (from git history, whether the repo tracks `mina/` or `mina/` has its own). Cheap enough for every settle, a pre-commit hook or CI.
+- [`docs/audit.md`](./docs/audit.md) — an on-demand prompt that checks what Mina files claim against the code, one boundary at a time.
+
 [`docs/engineering-rules.md`](./docs/engineering-rules.md) holds the engineering rules the author uses next to Mina (design and testability, ownership, tests first, verification, measurement integrity, comments, commits, review and debugging patterns). They are optional and independent of the method.
 
 ## Planning and bounded execution

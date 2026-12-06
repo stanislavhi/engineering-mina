@@ -31,7 +31,8 @@ Run the Mina settle checklist:
    including decisions and why, agreed patterns, rejected options and gotchas.
 2. Strip historical narration and changelog commentary from those files.
 3. Verify mina/mina-map.md matches the actual Mina files and every line has
-   its "read when" trigger; fix if not.
+   its "read when" trigger; fix if not. If mina-check is available, run it:
+   fix every error, and review each file it reports as outdated.
 4. Graduate settled mina/tmp/ files into the main Mina, then delete them.
 5. If this is the session end and work is incomplete, write a handover to
    mina/tmp/ (task state, decisions, approaches tried, blockers, next steps).
