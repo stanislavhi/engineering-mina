@@ -93,3 +93,7 @@ new-project.sh            ← scaffold script; supports --company flag
 copilot-agent.md          ← Copilot custom agent (add your engineer profile)
 prompts/system-prompt.txt ← Lode Coding system prompt (injected into CLAUDE.md)
 ```
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): free for personal, research and noncommercial use. Commercial use needs a separate license from the author. Portions from Lode Coding by FJ Zeit stay under the MIT License; see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
