@@ -76,9 +76,9 @@ Mina does not assume a style. At bootstrap it inspects the codebase, infers the 
 - **Anchor** (start) — reads `mina-map.md`, `summary.md`, `terminology.md`.
 - **Every task** — the map is an index, not a read. Before editing an area, the assistant opens the Mina file whose "read when" matches the task. Before writing code it lists the helpers it found to reuse (or "none found"). Before saying done it reviews its own diff against `practices.md`.
 - **Re-anchor** (mid-session) — when context drifts or you switch sub-tasks, discards speculative context and reloads from the map.
-- **Settle** (every confirmation, and at session end) — updates touched files to current state, records decisions and rejected options, strips historical narration, checks every map line has its trigger, graduates `tmp/` files. At session end it also writes a handover if work is unfinished.
+- **Settle** (every confirmation, and at session end) — updates touched files to current state, records decisions and rejected options, strips historical narration, checks every map line has its trigger, runs [`mina-check`](./tools/mina-check) if available, graduates `tmp/` files. At session end it also writes a handover if work is unfinished.
 
-Review findings become antipatterns in `practices.md`, so the same mistake is not made twice. If your repo does not track `mina/`, give it its own git history.
+Review findings become antipatterns in `practices.md`, so the same mistake is not made twice. If your repo does not track `mina/`, give it its own git history, and end each Mina commit with a `Code-Commit: <sha>` trailer naming the code commit it describes, so `mina-check` can tell which Mina files are outdated.
 
 ## Using it with your tool
 
@@ -89,6 +89,13 @@ The method is one file, [`MINA.md`](./MINA.md). Put it where your assistant read
 - [`adapters/pi/`](./adapters/pi) — a pi extension that adds `MINA.md` to the system prompt (`/append`), an optional nudge extension that reminds the agent to update Mina when you confirm work, and lifecycle prompt shortcuts.
 
 Adapters are optional conveniences. The method does not depend on any of them.
+
+## Keeping it honest
+
+An unfed Mina rots silently. Two optional tools catch it:
+
+- [`tools/mina-check/`](./tools/mina-check) — a dependency-free checker: broken `path:line` pointers and links, map gaps and missing triggers, oversized files, and Mina files whose code changed since their last update (from git history, whether the repo tracks `mina/` or `mina/` has its own). Cheap enough for every settle, a pre-commit hook or CI.
+- [`docs/audit.md`](./docs/audit.md) — an on-demand prompt that checks what Mina files claim against the code, one boundary at a time.
 
 [`docs/engineering-rules.md`](./docs/engineering-rules.md) holds the engineering rules the author uses next to Mina (design and testability, ownership, tests first, verification, measurement integrity, comments, commits, review and debugging patterns). They are optional and independent of the method.
 

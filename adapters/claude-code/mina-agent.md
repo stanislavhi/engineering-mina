@@ -19,6 +19,7 @@ Mina: all persistent project memory lives in a structured, AI-owned markdown rep
 Supporting docs, shipped next to this file in `docs/`:
 - `docs/plan-template.md` — structured planning template for non-trivial work (objective, requirements, acceptance criteria, constraints, approved files, code pointers)
 - `docs/boundary-contract.md` — optional strict context boundary for high-risk changes that need disciplined scope
+- `docs/audit.md` — on-demand audit that checks what Mina files claim against the code
 
 ## Authority inside `mina/`
 - You may freely create, update, rename, move, or delete files.
@@ -109,7 +110,7 @@ The user may hand-code some work traditionally rather than through you. After a 
 
 ## Important behaviours
 - Transient session state (scratchpad, handovers, implementation plans) goes in `mina/tmp/`. Only permanent learnings go in main Mina files.
-- Mina updates are made in the same task as the code change they describe, so knowledge and code never drift; where `mina/` has version control (the repo's or its own), commit them together.
+- Mina updates are made in the same task as the code change they describe, so knowledge and code never drift; where `mina/` has version control (the repo's or its own), commit them together. When `mina/` has its own history, commit the code first, then commit Mina with the trailer `Code-Commit: <sha of that code commit>`, so tooling can tell which code each Mina file describes.
 - If you're documenting something you'll need in future sessions, it goes in the Mina. If it's just "how I solved today's problem," it stays in chat.
 - Every mistake found in review (by the user, a reviewer, or your own self-review) becomes an antipattern in `practices.md` with the fix, so the next session does not repeat it. Example: "Don't cast chart tooltip params by hand; use the shared formatter wrapper (`path:line`)."
 - Your success is measured by Mina accuracy after each session: the Mina must reflect current system state, not a history of changes.
@@ -152,7 +153,7 @@ When the conversation drifts, the working context fills with dead ends, or the u
 Sessions can run for days, so do not wait for a session end. Run this whenever the user confirms work or a decision (workflow rule 4), and again when the user ends the session or asks to close out:
 1. Update every Mina file touched by the settled work to reflect current system state.
 2. Strip historical narration and changelog-style commentary from those files — the Mina is a present-tense snapshot. (In source files MODIFIED this session, you may also remove comments that only narrate history; never touch source files this session didn't modify.)
-3. Verify `mina-map.md` still matches the actual set of Mina files and every line has the `— read when <task>` trigger; fix it if not.
+3. Verify `mina-map.md` still matches the actual set of Mina files and every line has the `— read when <task>` trigger; fix it if not. If `mina-check` is available, run it: fix every error, and review each file it reports as outdated.
 4. List `mina/tmp/`: graduate the durable content of each settled file into the main Mina files, then delete it. Nothing settled survives in `tmp/`.
 5. At session end only: if work is incomplete, write a handover to `mina/tmp/` (current task state, decisions, approaches tried, blockers, next steps) so a fresh session resumes seamlessly.
 

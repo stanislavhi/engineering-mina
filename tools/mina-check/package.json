@@ -1,0 +1,16 @@
+{
+  "name": "mina-check",
+  "version": "0.1.0",
+  "description": "Mechanical checks for a Mina folder: pointers, links, map, size, and Mina files whose code changed since their last update.",
+  "type": "module",
+  "bin": {
+    "mina-check": "./mina-check.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.3"
+  },
+  "license": "MIT"
+}
