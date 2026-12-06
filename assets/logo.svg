@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <title>Mina</title>
-  <polygon points="4,24 15,9 32,24" fill="#5EEAD4"/>
-  <polygon points="15,9 49,9 32,24" fill="#134E4A"/>
-  <polygon points="32,24 49,9 60,24" fill="#5EEAD4"/>
-  <polygon points="4,24 32,24 32,57" fill="#14B8A6"/>
-  <polygon points="60,24 32,24 32,57" fill="#0F766E"/>
+  <polygon stroke="#0B3B37" stroke-width="2.5" stroke-linejoin="round" points="4,26 15,5 32,34" fill="#CCFBF1"/>
+  <polygon stroke="#0B3B37" stroke-width="2.5" stroke-linejoin="round" points="60,26 49,5 32,34" fill="#CCFBF1"/>
+  <polygon stroke="#0B3B37" stroke-width="2.5" stroke-linejoin="round" points="15,5 49,5 32,34" fill="#0F766E"/>
+  <polygon stroke="#0B3B37" stroke-width="2.5" stroke-linejoin="round" points="4,26 32,34 32,60" fill="#14B8A6"/>
+  <polygon stroke="#0B3B37" stroke-width="2.5" stroke-linejoin="round" points="60,26 32,34 32,60" fill="#115E59"/>
 </svg>
