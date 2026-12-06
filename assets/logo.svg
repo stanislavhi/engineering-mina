@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Mina</title>
+  <polygon points="4,24 15,9 32,24" fill="#5EEAD4"/>
+  <polygon points="15,9 49,9 32,24" fill="#134E4A"/>
+  <polygon points="32,24 49,9 60,24" fill="#5EEAD4"/>
+  <polygon points="4,24 32,24 32,57" fill="#14B8A6"/>
+  <polygon points="60,24 32,24 32,57" fill="#0F766E"/>
+</svg>

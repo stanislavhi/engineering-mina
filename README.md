@@ -1,4 +1,6 @@
-# Mina
+<p align="center"><img src="assets/logo.svg" alt="Mina logo: a cut gem whose crown facets form an M" width="112"></p>
+
+<h1 align="center">Mina</h1>
 
 Durable project knowledge for AI coding assistants. Markdown files in your repo that the assistant owns, maintains, and reads whenever a task touches an area — so it operates like it designed the system instead of reverse-engineering it from source every time.
 
