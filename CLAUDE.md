@@ -9,6 +9,7 @@ This repo is the Mina protocol: a method for AI coding assistants to keep durabl
 - `docs/`: plan template, boundary contract, audit prompt, optional engineering rules.
 - `tools/mina-check/`: dependency-free checker (plain ESM, Node 18.3+). Pure logic in `core.mjs`, git access in `git.mjs`, CLI in `mina-check.mjs`.
 - `examples/mina/`: a sample filled-in Mina.
+- `assets/`: `logo.svg` (the mark, no text) and `social-preview.png` (1280×640, uploaded in repo settings).
 - `LICENSE` (MIT) and `THIRD-PARTY-NOTICES.md` (FJ Zeit's MIT notice for Lode Coding).
 
 ## Rules
